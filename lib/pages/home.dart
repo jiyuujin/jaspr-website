@@ -1,37 +1,48 @@
 import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 
-@client
-class Home extends StatefulComponent {
+import 'package:website_2026/generated/l10n.dart';
+import 'package:website_2026/styles.dart';
+
+class Home extends StatelessComponent {
   const Home({super.key});
 
   @override
-  State<Home> createState() => HomeState();
-}
-
-class HomeState extends State<Home> {
-  @override
   Component build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return section(id: 'home', [
+      div(classes: 'light-blur', []),
+
+      div(classes: 'assemble-visual', [
+        div(classes: 'visual-circle circle-1', []),
+        div(classes: 'visual-circle circle-2', []),
+        // img(src: 'images/flutterkaigi_dash.png', classes: 'char-dash'),
+        // img(src: 'images/flutterninjas_ninja.png', classes: 'char-ninja'),
+      ]),
+
       div(classes: 'hero-container', [
-        div(classes: 'hero-blob', []),
-
         div(classes: 'hero-content', [
-          span(classes: 'hero-badge', [Component.text('APRIL 2026 • TOKYO')]),
+          span(classes: 'concept-badge', [Component.text('Assemble • ${l10n.date}')]),
 
-          h1(classes: 'hero-title', [
-            Component.text('Connect the '),
-            span(classes: 'text-gradient', [Component.text('Future')]),
-            Component.text(' with Dart & Jaspr'),
+          h1(classes: 'hero-main-copy', [
+            Component.text(l10n.tagline1),
+            br(),
+            span(classes: 'text-gradient', [Component.text(l10n.tagline2)]),
           ]),
 
           p(classes: 'hero-description', [
-            Component.text('次世代の Web 開発を加速させる。最先端の技術が集結する、エンジニアのためのカンファレンス。'),
+            Component.text(l10n.message1),
+            br(),
+            Component.text(l10n.message2),
           ]),
 
           div(classes: 'hero-actions', [
-            a(href: '#register', classes: 'btn-primary', [Component.text('チケットを購入する')]),
-            a(href: '#venue', classes: 'btn-secondary', [Component.text('会場の詳細を見る')]),
+            a(href: '#register', classes: 'btn-ignite', [
+              Component.text(l10n.joinTheExcitement),
+              span(classes: 'btn-sub', [Component.text(l10n.salesStartInJuly)])
+            ]),
+            a(href: '/about', classes: 'btn-secondary', [Component.text(l10n.readThePolicy)]),
           ]),
         ]),
       ]),
@@ -47,100 +58,95 @@ class HomeState extends State<Home> {
       overflow: Overflow.hidden,
       justifyContent: JustifyContent.center,
       alignItems: AlignItems.center,
-      backgroundColor: Color('#0F172A'),
+      backgroundColor: DesignTokens.background, 
     ),
 
-    css('.hero-blob').styles(
-      position: Position.absolute(top: 20.percent, left: 10.percent),
-      zIndex: ZIndex(0),
-      width: 400.px,
-      height: 400.px,
-      radius: BorderRadius.circular(200.px),
-      backgroundColor: Color('rgba(0, 122, 255, 0.2)'),
-      raw: {'filter': 'blur(100px)'},
-    ),
+    // css('.char-dash, .char-ninja').styles(
+    //   position: Position.absolute(),
+    //   zIndex: ZIndex(1),
+    //   raw: {
+    //     'filter': 'grayscale(100%) brightness(1.2)',
+    //     'opacity': '0.15',
+    //     'pointer-events': 'none',
+    //   },
+    // ),
 
-    css('.hero-content').styles(
-      position: Position.relative(),
-      zIndex: ZIndex(1),
-      maxWidth: 800.px,
-      padding: Padding.symmetric(horizontal: 20.px),
-      textAlign: TextAlign.center,
-    ),
+    // css('.char-dash').styles(
+    //   raw: {
+    //     'top': '15%',
+    //     'right': '5%',
+    //     'width': '15vw',
+    //     'transform': 'rotate(-10deg)',
+    //   },
+    // ),
 
-    css('.hero-badge').styles(
-      display: Display.inlineBlock,
-      padding: Padding.symmetric(horizontal: 16.px, vertical: 8.px),
-      margin: Margin.only(bottom: 24.px),
-      radius: BorderRadius.circular(50.px),
-      color: Color('#38BDF8'),
-      fontSize: 0.85.rem,
-      fontWeight: FontWeight.bold,
-      backgroundColor: Color('rgba(255, 255, 255, 0.05)'),
-      raw: {'border': '1px solid rgba(56, 189, 248, 0.3)'},
-    ),
+    // css('.char-ninja').styles(
+    //   raw: {
+    //     'bottom': '10%',
+    //     'right': '10%',
+    //     'width': '18vw',
+    //     'transform': 'rotate(15deg)',
+    //   },
+    // ),
 
-    css('.hero-title').styles(
-      margin: Margin.only(bottom: 24.px),
-      color: Colors.white,
-      fontSize: 4.5.rem,
+    css('.hero-main-copy').styles(
+      color: DesignTokens.text,
+      fontSize: 5.rem,
       fontWeight: FontWeight.w900,
       lineHeight: 1.1.em,
-      raw: {'letter-spacing': '-0.02em'},
     ),
 
     css('.text-gradient').styles(
       raw: {
-        'background': 'linear-gradient(90deg, #38BDF8, #818CF8)',
+        'background': 'linear-gradient(135deg, ${DesignTokens.primary.value} 0%, #7C4DFF 100%)',
         '-webkit-background-clip': 'text',
         '-webkit-text-fill-color': 'transparent',
       },
     ),
 
-    css('.hero-description').styles(
-      margin: Margin.only(bottom: 40.px),
-      color: Color('#94A3B8'),
-      fontSize: 1.25.rem,
-      lineHeight: 1.6.em,
-    ),
-
-    css('.hero-actions', [
-      css('&').styles(
-        display: Display.flex,
-        justifyContent: JustifyContent.center,
-        gap: Gap.all(20.px),
-      ),
-      css('a').styles(
-        padding: Padding.symmetric(horizontal: 32.px, vertical: 16.px),
-        radius: BorderRadius.circular(12.px),
-        transition: Transition('all', duration: Duration(milliseconds: 200)),
-        fontWeight: FontWeight.bold,
-        textDecoration: TextDecoration.none,
-      ),
-    ]),
-
-    css('.btn-primary').styles(
+    css('.btn-ignite').styles(
+      display: Display.inlineFlex,
+      padding: Padding.symmetric(horizontal: 48.px, vertical: 20.px),
+      radius: BorderRadius.circular(12.px),
       shadow: BoxShadow(
         blur: 20.px,
-        color: Color('rgba(0, 122, 255, 0.3)'),
+        color: Color('rgba(98, 0, 234, 0.25)'), 
         offsetX: 0.px,
         offsetY: 8.px,
       ),
+      flexDirection: FlexDirection.column,
+      alignItems: AlignItems.center,
       color: Colors.white,
-      backgroundColor: Color('#007AFF'),
+      fontWeight: FontWeight.bold,
+      textDecoration: TextDecoration.none,
+      backgroundColor: DesignTokens.primary,
     ),
-    css('.btn-primary:hover').styles(
-      transform: Transform.translate(y: (-2).px),
-      backgroundColor: Color('#2563EB'),
+
+    css('.btn-sub').styles(
+      display: Display.block,
+      margin: Margin.only(top: 6.px),
+      opacity: 0.8,
+      fontSize: 0.75.rem,
+      fontWeight: FontWeight.normal,
     ),
 
     css('.btn-secondary').styles(
-      color: Colors.white,
-      backgroundColor: Color('transparent'),
-      raw: {'border': '1px solid rgba(255,255,255,0.2)'},
+      color: DesignTokens.primary,
+      fontWeight: FontWeight.w600,
+      textDecoration: TextDecoration.none,
+      raw: {'border-bottom': '2px solid rgba(98, 0, 234, 0.2)'},
     ),
-    css('.btn-secondary:hover').styles(
-      backgroundColor: Color('rgba(255,255,255,0.05)'),
+
+    css('.hero-description').styles(
+      color: DesignTokens.muted,
+    ),
+
+    css('.hero-container').styles(
+      position: Position.relative(),
+      zIndex: ZIndex(1),
+      width: 100.percent,
+      maxWidth: DesignTokens.containerWidth.px, 
+      padding: Padding.symmetric(horizontal: 40.px),
     ),
   ];
 }
