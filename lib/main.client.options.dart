@@ -6,9 +6,9 @@
 
 import 'package:jaspr/client.dart';
 
-import 'package:jaspr_website/components/header.dart' deferred as _header;
-import 'package:jaspr_website/pages/about.dart' deferred as _about;
-import 'package:jaspr_website/pages/home.dart' deferred as _home;
+import 'package:website_2026/components/header.dart' deferred as _header;
+import 'package:website_2026/pages/sponsor.dart' deferred as _sponsor;
+import 'package:website_2026/pages/timetable.dart' deferred as _timetable;
 
 /// Default [ClientOptions] for use with your Jaspr project.
 ///
@@ -32,7 +32,13 @@ ClientOptions get defaultClientOptions => ClientOptions(
       (p) => _header.Header(),
       loader: _header.loadLibrary,
     ),
-    'about': ClientLoader((p) => _about.About(), loader: _about.loadLibrary),
-    'home': ClientLoader((p) => _home.Home(), loader: _home.loadLibrary),
+    'sponsor': ClientLoader(
+      (p) => _sponsor.Sponsor(),
+      loader: _sponsor.loadLibrary,
+    ),
+    'timetable': ClientLoader(
+      (p) => _timetable.Timetable(),
+      loader: _timetable.loadLibrary,
+    ),
   },
 );

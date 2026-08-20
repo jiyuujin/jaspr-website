@@ -16,7 +16,7 @@ class HeaderState extends State<Header> {
   Component build(BuildContext context) {
     return header([
       div(classes: 'header-logo', [
-        a(href: '#home', [Component.text('CONF 2026')]),
+        a(href: '#home', [Component.text('FlutterKaigi 2026')]),
       ]),
       button(
         classes: 'menu-toggle ${_isMenuOpen ? 'open' : ''}',
@@ -32,7 +32,7 @@ class HeaderState extends State<Header> {
         _navItem('#speaker', 'Speakers'),
         _navItem('#venue', 'Venue'),
         _navItem('#sponsor', 'Sponsors'),
-        a(href: '#register', classes: 'nav-btn', [Component.text('Register')]),
+        a(href: 'https://luma.com/flutterkaigi2026', classes: 'nav-btn', [Component.text('Register')]),
       ]),
     ]);
   }
